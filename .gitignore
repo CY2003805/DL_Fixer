@@ -1,0 +1,58 @@
+---
+
+### 2. Python 项目专用忽略配置 (`.gitignore`)
+
+除了常规的 Python 环境隔离，我已将咱们沙盒引擎产生的临时文件加入了强管控，绝对不让运行时脏数据污染代码库：
+
+```gitignore
+# =========================
+# DL Fixer 专属沙盒规则 (Core)
+# =========================
+# 拦截所有沙盒试错期间生成的临时文件
+_temp_run_*.py
+_temp_run_*.pyc
+.dl_fixer_cache/
+dl_fixer_crash.log
+
+# =========================
+# Python 基础忽略规则
+# =========================
+# 字节码文件
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 虚拟环境
+venv/
+.env
+.venv/
+env/
+ENV/
+
+# 包管理与构建目录
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# IDE 与编辑器配置
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 密钥与配置文件 (防止 API Key 泄漏)
+.env.local
+config.ini
+secrets.yml
